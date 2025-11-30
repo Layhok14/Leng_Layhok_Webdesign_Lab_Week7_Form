@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="registration-wrapper">
+      <div class="header-section">Create Account</div>
+      <div class="main-content">
+        <div class="input-row">
+          <div class="field-wrapper mandatory">
+            <label>First name</label>
+            <input type="text" placeholder="enter your first name" />
+          </div>
+          <div class="field-wrapper">
+            <label>Last name</label>
+            <input type="text" placeholder="enter your last name" />
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div class="field-wrapper mandatory">
+            <label>Email</label>
+            <input type="email" placeholder="enter your email" />
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="field-wrapper mandatory">
+            <label>Password</label>
+            <input type="password" placeholder="enter your password" />
+          </div>
+          <div class="field-wrapper mandatory">
+            <label>Confirm Password</label>
+            <input type="password" placeholder="enter your password again" />
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="field-wrapper">
+            <label>Gender:</label>
+            <div class="radio-container">
+              <div class="radio-item">
+                <input type="radio" id="male" name="gender" value="male" />
+                <label for="male">Male</label>
+              </div>
+              <div class="radio-item">
+                <input type="radio" id="female" name="gender" value="female" />
+                <label for="female">Female</label>
+              </div>
+            </div>
+          </div>
+          <div class="field-wrapper">
+            <label>Hobbies</label>
+            <div class="checkbox-container">
+              <div class="checkbox-item">
+                <input
+                  type="checkbox"
+                  id="music"
+                  name="hobbies"
+                  value="music"
+                />
+                <label for="music">Music</label>
+              </div>
+              <div class="checkbox-item">
+                <input
+                  type="checkbox"
+                  id="sports"
+                  name="hobbies"
+                  value="sports"
+                />
+                <label for="sports">Sports</label>
+              </div>
+              <div class="checkbox-item">
+                <input
+                  type="checkbox"
+                  id="travel"
+                  name="hobbies"
+                  value="travel"
+                />
+                <label for="travel">Travel</label>
+              </div>
+              <div class="checkbox-item">
+                <input
+                  type="checkbox"
+                  id="movies"
+                  name="hobbies"
+                  value="movies"
+                />
+                <label for="movies">Movies</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div class="field-wrapper">
+            <label>Source of Income</label>
+            <select>
+              <option value="" disabled selected>Employed</option>
+              <option value="self-employed">Self-Employed</option>
+              <option value="student">Student</option>
+              <option value="retired">Retired</option>
+            </select>
+          </div>
+
+          <div class="field-wrapper">
+            <label>Income</label>
+            <div class="range-wrapper">
+              <input
+                type="range"
+                class="range-input"
+                min="0"
+                max="100000"
+                value="20000"
+                step="1000"
+                oninput="this.nextElementSibling.textContent = (this.value / 1000) + 'K'"
+              />
+              <span class="range-display">20K</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div class="field-wrapper">
+            <label>Upload Profile Picture</label>
+            <div class="upload-area">
+              <label class="upload-trigger" for="profilePicture"
+                >Choose File</label
+              >
+              <input
+                type="file"
+                id="profilePicture"
+                accept="image/*"
+                onchange="this.nextElementSibling.textContent = this.files[0]?.name || 'No file chosen'"
+              />
+              <span class="upload-filename">No file chosen</span>
+            </div>
+          </div>
+
+          <div class="field-wrapper">
+            <label>Age</label>
+            <input type="number" value="18" min="0" max="120" />
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div class="field-wrapper">
+            <label>Bio</label>
+            <textarea
+              class="bio-field"
+              placeholder="Enter your bio here..."
+            ></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="footer-section">
+        <button class="submit-btn">Create</button>
+      </div>
+    </div>
+  </body>
+</html>
